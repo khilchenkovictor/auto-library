@@ -14,7 +14,7 @@ function Section() {
                     Реклама
                 </h2>
                 <span className='section__description'>
-                    Объявления, услуги, прродажа запчастей, инструментов и оборудования.
+                    Оголошення, послуги, продаж запчастин, інструментів та обладнання.
                 </span>
             </div>
             <div className='section__counter'>

@@ -111,6 +111,11 @@
         }
     }
 
+    &__error {
+        color: $red;
+        font-size: 13px;
+    }
+
     &__username {
         outline: none;
         padding: 6px 12px;

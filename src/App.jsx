@@ -10,15 +10,12 @@ import ForumPage from './pages/ForumPage';
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import ProfilePage from './pages/ProfilePage';
-
-import { AuthProvider } from '@context/AuthContext';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 function App() {
 
   return (
-    <AuthProvider>
       <BrowserRouter>
         <Header />
         <main>
@@ -37,7 +34,6 @@ function App() {
           theme='colored' 
         />
       </BrowserRouter>
-    </AuthProvider>
   )
 }
 

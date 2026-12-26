@@ -3,40 +3,40 @@ import { z } from 'zod';
 const name = z
     .string()
     .trim()
-    .min(1, 'Минимум 1 символ')
-    .max(50, 'Максимум 50 символов')
+    .min(1, 'At least 1 character is required')
+    .max(50, 'Maximum 50 characters')
 
 const email = z
     .string()
     .trim()
     .toLowerCase()
-    .min(5, 'Введите почту')
-    .max(254, 'Почта не может превышать 254 символа')
-    .email('Некорректная почта')
+    .min(5, 'Enter your email address')
+    .max(254, 'Email cannot exceed 254 characters')
+    .email('Invalid email address')
 
 const password = z
     .string()
-    .min(8, 'Минимум 8 символов')
-    .max(32, 'Максимум 32 символа')
-    .regex(/[a-z]/, 'Пароль должен содержать хотя бы одну маленькую букву')
-    .regex(/[A-Z]/, 'Пароль должен содержать хотя бы одну большую букву')
-    .regex(/^[^а-яА-ЯёЁ]*$/, 'Пароль не должен содержать кириллицу')
+    .min(8, 'At least 8 characters are required')
+    .max(32, 'Maximum 32 characters')
+    .regex(/[a-z]/, 'Password must contain at least one lowercase letter')
+    .regex(/[A-Z]/, 'Password must contain at least one uppercase letter')
+    .regex(/^[^а-яА-ЯёЁ]*$/, 'Password must not contain Cyrillic characters')
 
 const username = z
     .string()
     .trim()
-    .min(3, 'Минимум 3 символа')
-    .max(20, 'Максимум 20 символов')
-    .regex(/^[a-zA-Z0-9_]+$/, 'Только латиница, цифры и _')
+    .min(3, 'At least 3 characters are required')
+    .max(20, 'Maximum 20 characters')
+    .regex(/^[a-zA-Z0-9_]+$/, 'Use only Latin letters, digits and _')
 
 const confirm = z
     .string()
-    .min(1, 'Подтвердите пароль')
+    .min(1, 'Confirm your password')
 
 export const loginSchema = z
     .object({
         email,
-        password,
+        password: z.string().min(1, 'Enter your password').max(32, 'Maximum 32 characters'),
     })
 
 export const registerSchema = z

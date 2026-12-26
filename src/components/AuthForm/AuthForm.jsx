@@ -8,15 +8,14 @@ import { FcGoogle } from "react-icons/fc";
 import { FaTelegramPlane } from "react-icons/fa";
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import './auth-form.scss';
-
-import { useAuth } from '../../context/AuthContext';
-import { toast } from 'react-toastify';
+import { useDispatch } from 'react-redux';
+import { loginUser, registerUser } from '@store/authSlice';
 
 function AuthForm() {
 
     const [isRegister, setIsRegister] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
-    const { login, register: registerUser } = useAuth();
+    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const {
@@ -44,18 +43,21 @@ function AuthForm() {
         try {
             if (isRegister) {
                 const { confirm, ...body} = data;
-                await registerUser(body);
+                await dispatch(registerUser(body)).unwrap();
             } else {
-                await login({ email: data.email, password: data.password });
+                await dispatch(loginUser({
+                    email: data.email,
+                    password: data.password,
+                })).unwrap()
             }
             navigate('/profile');
-        } catch (err) {
-            if (err.fields) {
-                Object.entries(err.fields).forEach(([field, messages]) => {
+        } catch (error) {
+            if (error.fields) {
+                Object.entries(error.fields).forEach(([field, messages]) => {
                     setError(field, { message: messages[0] });
                 });
             } else {
-                setError('root', { message: err.message });
+                setError('root', { message: error.message });
             }
         }
     }
@@ -79,7 +81,7 @@ function AuthForm() {
                             id='enter'
                             onClick={() => toggleForm(false)}
                         >
-                            Вход
+                            Вхід
                         </button>
                         <button 
                             className={registerButtonClass}
@@ -87,7 +89,7 @@ function AuthForm() {
                             id='registr'
                             onClick={() => toggleForm(true)}
                         >
-                            Регистрация
+                            Реєстрація
                         </button>
                     </div>
 
@@ -98,7 +100,7 @@ function AuthForm() {
                                     className='auth__name'
                                     type='text'
                                     autoComplete='name'
-                                    placeholder='Имя'
+                                    placeholder="Ім'я"
                                     {...register('name')}
                                 />
                                 {errors.name && <p className='auth__error'>{errors.name.message}</p>}
@@ -116,7 +118,7 @@ function AuthForm() {
                         <input 
                             className='auth__email' 
                             type='email' 
-                            placeholder='Почта'
+                            placeholder='Електронна пошта'
                             autoComplete='email'
                             {...register('email')}
                         />
@@ -146,7 +148,7 @@ function AuthForm() {
                                     <input
                                         className='auth__password'
                                         type={isVisible ? 'text' : 'password'}
-                                        placeholder='Подтвердите пароль'
+                                        placeholder='Підтвердіть пароль'
                                         autoComplete='new-password'
                                         {...register('confirm')}
                                     />
@@ -168,12 +170,12 @@ function AuthForm() {
                             id='submit' 
                             type='submit'
                         >
-                            {isRegister ? 'Зарегистрироваться' : 'Войти'}
+                            {isRegister ? 'Зареєструватися' : 'Увійти'}
                         </button>
                     </div>
 
                     <div className='auth__or'>
-                        <span className='auth__or-text'>или</span>
+                        <span className='auth__or-text'>або</span>
                     </div>
 
                     <div className='auth__alternative'>
@@ -186,7 +188,7 @@ function AuthForm() {
                     </div>
 
                     <a href='#' className='auth__forget'>
-                        Забыли пароль?
+                        Забули пароль?
                     </a>
                 </form>
             </div>

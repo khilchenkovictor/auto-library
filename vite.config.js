@@ -14,6 +14,7 @@ export default defineConfig({
       '@data': path.resolve(__dirname, './src/data'),
       '@styles': path.resolve(__dirname, './src/styles'),
       '@context': path.resolve(__dirname, './src/context'),
+      '@store': path.resolve(__dirname, './src/store'),
     },
   },
 

@@ -12,21 +12,21 @@ function Footer() {
                 <div className='footer__links'>
                     <ul className='footer__info'>
                         <li className='footer__item'>
-                            <a href='https://t.me/+PXxl7vVqm6FmNTRi' className='footer__link'>
+                            <button type='button' className='footer__link' disabled>
                                 <FaTelegramPlane />
-                                <span className='footer__text'>Чат сообщества</span>
-                            </a>
+                                <span className='footer__text'>Чат спільноти</span>
+                            </button>
                         </li>
                         <li className='footer__item'>
-                            <a href='https://t.me/Sokolik7777777' className='footer__link'>
+                            <button type='button' className='footer__link' disabled>
                                 <BsChat />
-                                <span className='footer__text'>Админ</span>
-                            </a>
+                                <span className='footer__text'>Адміністратор</span>
+                            </button>
                         </li>
                     </ul>
                 </div>
                 <p className='footer__rights'>
-                    &copy; {actualYear} Все права защищены.
+                    &copy; {actualYear} Усі права захищено.
                 </p>
             </div>
         </footer>

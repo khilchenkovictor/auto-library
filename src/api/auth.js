@@ -17,13 +17,13 @@ const NO_REFRESH = [
 
 let refreshPromise = null;
 
-function toError(err) {
-    const error = new Error(
-        err.response?.data?.message || err.message || 'Ошибка запроса'
+function toError(error) {
+    const normalizedError = new Error(
+        error.response?.data?.message || error.message || 'Request failed'
     );
-    error.status = err.response?.status;
-    error.fields = err.response?.data?.errors;
-    return error;
+    normalizedError.status = error.response?.status;
+    normalizedError.fields = error.response?.data?.errors;
+    return normalizedError;
 }
 
 function refreshSession() {
@@ -51,8 +51,8 @@ async function request(url, config = {}, isRetry = false) {
         });
 
         return response.data;
-    } catch (err) {
-        const status = err.response?.status;
+    } catch (error) {
+        const status = error.response?.status;
 
         if (
             status === 401 &&
@@ -61,12 +61,12 @@ async function request(url, config = {}, isRetry = false) {
         ) {
             try { 
                 await refreshSession();
-            } catch (refreshErr) {
-                throw toError(refreshErr);
+            } catch (error) {
+                throw toError(error);
             }
             return request(url, config, true);
         }
-        throw toError(err);
+        throw toError(error);
     }
 }
 
@@ -88,6 +88,6 @@ export const authApi = {
             method: 'POST',
         }),
 
-    me: () =>
-        request('/auth/me'),
+    profile: () =>
+        request('/auth/profile'),
 };

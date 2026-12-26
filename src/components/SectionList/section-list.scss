@@ -21,6 +21,7 @@
             display: grid;
             gap: 8px;
             grid-template-columns: 1fr 1fr;
+            margin-bottom: 12px;
 
             @media (max-width: map-get($breakpoints, tablet-lg)) {
                 width: map-get($content-width, tablet-lg);

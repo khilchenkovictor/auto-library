@@ -7,11 +7,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 10;
 
     border-top: 1px solid var(--border);
     background-color: var(--surface);
@@ -45,14 +40,11 @@
         align-items: center;
         justify-content: center;
         gap: 5px;
-        text-decoration: none;
+        border: 0;
+        background: none;
         color: var(--text-secondary);
         font-size: 17px;
         margin-top: 20px;
-
-        &:hover {
-            color: var(--text);
-            transition: color 0.3s ease, transform 0.3s ease-in-out;
-        }
+        opacity: 0.6;
     }
 }

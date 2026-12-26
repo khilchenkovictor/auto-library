@@ -14,7 +14,7 @@ function Hero() {
                         <input 
                             className='hero__input' 
                             id='search'
-                            placeholder="Поиск по разделам..."
+                            placeholder="Пошук за розділами..."
                         />
                     </div>
                 </div>

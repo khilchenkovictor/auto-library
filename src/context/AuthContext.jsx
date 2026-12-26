@@ -14,10 +14,10 @@ export function AuthProvider({ children }) {
 
     const loadUser = useCallback(async () => {
         try {
-            const data = await authApi.me();
+            const data = await authApi.profile();
             setUser(data.user);
-        } catch (err) {
-            if (err.status === 401) setUser(null);
+        } catch (error) {
+            if (error.status === 401) setUser(null);
         } finally {
             setIsLoading(false);
         }
@@ -51,4 +51,3 @@ export function AuthProvider({ children }) {
         </AuthContext.Provider>
     );
 }
-

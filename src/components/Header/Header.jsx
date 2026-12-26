@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useAuth } from '@/context/AuthContext';
+import { useSelector } from 'react-redux';
 import { BiUser } from "react-icons/bi";
 import { FiSun } from "react-icons/fi";
 import { FaRegMoon, FaBusAlt } from "react-icons/fa";
@@ -14,7 +14,7 @@ function Header() {
 
     const [theme, setTheme] = useState(getSavedTheme);
 
-    const { user } = useAuth();
+    const user = useSelector((state) => state.auth.user);
 
     function toogleTheme() {
         setTheme((prev) => (prev === 'light' ? 'dark' : 'light'))
@@ -34,13 +34,13 @@ function Header() {
                             className='header__bg-icon'
                         />
                     </div>
-                    <h1 className='header__title'>АвтоТехСправочник</h1>
+                    <h1 className='header__title'>АвтоТехДовідник</h1>
                 </div>
 
                 <nav className='header__menu'>
                     <ul className='header__menu-list'>
                         <li className='header__menu-item'>
-                            <Link to='/' className='header__menu-link'>Главная</Link>
+                            <Link to='/' className='header__menu-link'>Головна</Link>
                         </li>
                         <li className='header__menu-item'>
                             <Link to='/forum' className='header__menu-link'>Форум</Link>
@@ -65,7 +65,7 @@ function Header() {
                     ) : (
                         <Link to='/auth' className='header__auth'>
                             <BiUser className="header__auth-icon" />
-                            <span className='header__auth-text'>Вход / Регистрация</span>
+                            <span className='header__auth-text'>Вхід / Реєстрація</span>
                         </Link>
                     )}
                 </div>
