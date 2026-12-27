@@ -90,4 +90,10 @@ export const authApi = {
 
     profile: () =>
         request('/auth/profile'),
+
+    updateProfile: (body) =>
+        request('/auth/profile', {
+            method: 'PATCH',
+            data: body,
+        }),
 };

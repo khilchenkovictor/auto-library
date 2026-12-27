@@ -22,6 +22,8 @@ model User {
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   refreshTokens RefreshToken[]
+  forumTopics  ForumTopic[]
+  forumReplies ForumReply[]
 }
 
 model RefreshToken {
@@ -36,4 +38,28 @@ model RefreshToken {
   createdAt DateTime  @default(now())
 
   @@index([userId])
+}
+
+model ForumTopic {
+  id        String    @id @default(cuid())
+  title     String
+  body      String
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  replies   ForumReply[]
+  createdAt DateTime  @default(now())
+
+  @@index([createdAt])
+}
+
+model ForumReply {
+  id        String    @id @default(cuid())
+  body      String
+  topicId   String
+  topic     ForumTopic  @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User       @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  createdAt DateTime   @default(now())
+
+  @@index([topicId, createdAt])
 }

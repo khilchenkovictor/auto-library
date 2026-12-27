@@ -1,5 +1,6 @@
 import { prisma } from '../database/db.js';
 import { config } from '../config.js';
+import { z } from 'zod';
 import { 
     hashPassword, 
     comparePassword, 
@@ -16,7 +17,8 @@ import {
 } from '../utils/cookies.js';
 import { 
     registerSchema, 
-    loginSchema 
+    loginSchema,
+    updateProfileSchema
 } from '../validation/auth.schema.js';
 
 function publicUser(user) {
@@ -49,7 +51,7 @@ export async function register(req, res, next) {
         if (!parsed.success) {
             return res.status(400).json({
                 message: 'Invalid data',
-                errors: parsed.error.flatten().fieldErrors,
+                errors: z.flattenError(parsed.error).fieldErrors,
             });
         }
         const { name, username, email, password } = parsed.data;
@@ -168,6 +170,44 @@ export async function profile(req, res, next) {
         if (!user) return res.status(401).json({ message: 'Unauthorized' });
         res.json({ user: publicUser(user) });
     } catch (error) {
+        next(error);
+    }
+}
+
+export async function updateProfile(req, res, next) {
+    try {
+        const parsed = updateProfileSchema.safeParse(req.body);
+
+        if (!parsed.success) {
+            return res.status(400).json({
+                message: 'Invalid data',
+                errors: z.flattenError(parsed.error).fieldErrors,
+            });
+        }
+
+        const user = await prisma.user.update({
+            where: { id: req.user.id },
+            data: {
+                name: parsed.data.name,
+                username:parsed.data.username
+            },
+        });
+
+        res.json({ user: publicUser(user) });
+    } catch (error) {
+        if (error.code === 'P2002') {
+            return res.status(409).json({
+                message: 'Username is already taken',
+                errors: {
+                    username: ['Username is already taken'],
+                },
+            });
+        }
+
+        if (error.code === 'P2025') {
+            return res.status(401).json({ message: 'Unauthorized' });
+        }
+
         next(error);
     }
 }

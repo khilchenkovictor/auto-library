@@ -39,6 +39,21 @@ export const registerUser = createAsyncThunk(
     }
 );
 
+export const updateProfile = createAsyncThunk(
+    'auth/updateProfile',
+    async (profileData, { rejectWithValue }) => {
+        try {
+            const data = await authApi.updateProfile(profileData);
+            return data.user;
+        } catch (error) {
+            return rejectWithValue({
+                message: error.message,
+                fields: error.fields,
+            });
+        }
+    }
+);
+
 export const logoutUser = createAsyncThunk(
     'auth/logoutUser',
     async () => {
@@ -109,6 +124,9 @@ const authSlice = createSlice({
             .addCase(logoutUser.rejected, (state, action) => {
                 state.isLoading = false;
                 state.error = action.error.message || 'Logout failed';
+            })
+            .addCase(updateProfile.fulfilled, (state, action) => {
+                state.user = action.payload;
             });
     },
 });

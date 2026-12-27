@@ -20,26 +20,68 @@
 
     &__top {}
 
+    &__edit-controls {
+        position: absolute;
+        top: 32px;
+        right: 32px;
+        display: flex;
+        gap: 8px;
+    }
+
+    &__edit-buttons {
+        display: flex;
+        gap: 8px;
+    }
+
     &__edit {
         @include flex-center;
         width: 34px;
         height: 34px;
+        padding: 0;
         border-radius: 7px;
-        position: absolute;
-        right: 32px;
-        top: 32px;
         background-color: transparent;
         border: none;
+        color: var(--text);
         cursor: pointer;
 
-        &:hover {
-            background-color: var(--iversion);
+        &:hover:not(:disabled) {
+            background-color: var(--bg);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        &--save {
+            color: var(--accent);
+        }
+
+        &--cancel {
+            color: $red;
         }
 
         &-icon {
-            color: var(--text);
             width: 18px;
             height: 18px;
+        }
+
+        &-input {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--bg);
+            color: var(--text);
+        }
+
+        &-error {
+            margin-top: 8px;
+            color: $red;
+            font-size: 13px;
         }
     }
 

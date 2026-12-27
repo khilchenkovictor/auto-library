@@ -1,10 +1,12 @@
-import AuthForm from "../components/AuthForm";
+import { useEffect, useState } from 'react';
+import { forumApi } from '../api/forum.js';
+import TopicList from "../components/TopicList";
 
-function AuthPage() {
+function ForumPage() {
 
     return (
-            <h1>Форум ще в розробці</h1>
+        <TopicList />
     );
 };
 
-export default AuthPage;
+export default ForumPage;

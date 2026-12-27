@@ -12,7 +12,6 @@ const email = z
     .toLowerCase()
     .min(5, 'Enter your email address')
     .max(254, 'Email cannot exceed 254 characters')
-    .email('Invalid email address')
 
 const password = z
     .string()
@@ -37,7 +36,7 @@ export const loginSchema = z
     .object({
         email,
         password: z.string().min(1, 'Enter your password').max(32, 'Maximum 32 characters'),
-    })
+    });
 
 export const registerSchema = z
     .object({
@@ -45,4 +44,10 @@ export const registerSchema = z
         username,
         email,
         password
-    })
+    });
+
+export const updateProfileSchema = z
+    .object({
+        name,
+        username,
+    });

@@ -4,6 +4,7 @@ import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { config } from './config.js';
 import authRoutes from './routes/auth.routes.js';
+import forumRoutes from './routes/forum.routes.js';
 import { errorHandler } from './middleware/error.middleware.js';
 
 const app = express();
@@ -20,6 +21,7 @@ app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
 
 app.use('/api/auth', authRoutes);
+app.use('/api/forum', forumRoutes);
 
 app.use((req, res) => res.status(404).json({ 
     message: 'Not found'
