@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { BiUser } from "react-icons/bi";
 import { FiSun } from "react-icons/fi";
 import { FaRegMoon, FaBusAlt } from "react-icons/fa";
-import { Link } from 'react-router';
+import { Link, NavLink } from 'react-router';
 import './header.scss';
 
 function getSavedTheme() {
@@ -40,10 +40,21 @@ function Header() {
                 <nav className='header__menu'>
                     <ul className='header__menu-list'>
                         <li className='header__menu-item'>
-                            <Link to='/' className='header__menu-link'>Головна</Link>
+                            <NavLink
+                                to='/'
+                                end
+                                className={({ isActive }) => `header__menu-link${isActive ? ' active' : ''}`}
+                            >
+                                Головна
+                            </NavLink>
                         </li>
                         <li className='header__menu-item'>
-                            <Link to='/forum' className='header__menu-link'>Форум</Link>
+                            <NavLink
+                                to='/forum'
+                                className={({ isActive }) => `header__menu-link${isActive ? ' active' : ''}`}
+                            >
+                                Форум
+                            </NavLink>
                         </li>
                     </ul>
                 </nav>

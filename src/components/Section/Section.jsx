@@ -1,20 +1,35 @@
 import './section.scss';
-import { GoMegaphone } from "react-icons/go";
+import {
+    FaBus, FaCircleInfo, FaTruck, FaVanShuttle,
+    FaStore, FaCarSide, FaScrewdriverWrench, FaWrench,
+    FaBullhorn, FaMicrochip, FaGraduationCap, FaTruckMonster,
+} from 'react-icons/fa6';
 
+const icons = {
+    FaBus, FaCircleInfo, FaTruck, FaVanShuttle,
+    FaStore, FaCarSide, FaScrewdriverWrench, FaWrench,
+    FaBullhorn, FaMicrochip, FaGraduationCap, FaTruckMonster,
+};
+import { Link } from 'react-router';
 
-function Section() {
+function Section({section}) {
+
+    const Icon = icons[section.icon] ?? FaCircleInfo;
 
     return (
-        <section className='section'>
+        <Link 
+            className="section" 
+            to={`/sections/${section.id}`}
+        >
             <div className='section__square'>
-                <GoMegaphone className='section__square-icon'/>
+                <Icon className="section__square-icon" />
             </div>
             <div className='section__text'>
                 <h2 className='section__title'>
-                    Реклама
+                    {section.title}
                 </h2>
                 <span className='section__description'>
-                    Оголошення, послуги, продаж запчастин, інструментів та обладнання.
+                    {section.description}
                 </span>
             </div>
             <div className='section__counter'>
@@ -23,7 +38,7 @@ function Section() {
             <div className='section__arrow'>
                 <div className='section__arrow-icon'></div>
             </div>
-        </section>
+        </Link>
     );
 };
 

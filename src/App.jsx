@@ -12,6 +12,7 @@ import Header from "./components/Header";
 import ProfilePage from './pages/ProfilePage';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import MaterialPage from './pages/MaterialPage';
 
 function App() {
 
@@ -25,6 +26,7 @@ function App() {
             <Route path='/forum' element={<ForumPage />} />
             <Route path='/profile' element={<ProfilePage />} />
             <Route path='*' element={<NotFoundPage />} />
+          <Route path="/sections/:sectionId" element={<MaterialPage />} />
           </Routes>
         </main>
         <Footer />

@@ -24,6 +24,7 @@ model User {
   refreshTokens RefreshToken[]
   forumTopics  ForumTopic[]
   forumReplies ForumReply[]
+  materials    Material[]
 }
 
 model RefreshToken {
@@ -62,4 +63,17 @@ model ForumReply {
   createdAt DateTime   @default(now())
 
   @@index([topicId, createdAt])
+}
+
+model Material {
+  id         String   @id @default(cuid())
+  title      String
+  fileName   String
+  storedName String   @unique
+  sectionId  String
+  authorId   String
+  author     User     @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  createdAt  DateTime @default(now())
+
+  @@index([sectionId, createdAt])
 }

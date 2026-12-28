@@ -75,6 +75,10 @@
         &-link {
             text-decoration: none;
             color: var(--text-secondary);
+
+            &.active {
+                color: var(--text);
+            }
         }
 
     }

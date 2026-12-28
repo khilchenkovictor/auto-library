@@ -7,9 +7,14 @@ html {
 }
 
 body {
+    background-color: var(--bg);
+}
+
+#root {
     display: flex;
     flex-direction: column;
-    background-color: var(--bg);
+    min-height: 100vh;
+    min-height: 100dvh;
 }
 
 main {

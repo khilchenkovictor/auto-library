@@ -15,6 +15,7 @@ export default defineConfig({
       '@styles': path.resolve(__dirname, './src/styles'),
       '@context': path.resolve(__dirname, './src/context'),
       '@store': path.resolve(__dirname, './src/store'),
+      '@server': path.resolve(__dirname, './server'),
     },
   },
 

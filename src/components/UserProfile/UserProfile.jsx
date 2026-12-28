@@ -193,54 +193,21 @@ function UserProfile({ user }) {
                             <span className='profile__value'>{registrationDate}</span>
                         </div>
                         
-                        <div className='profile__middle'>
+                        <div className='profile__bottom'>
+                            <button
+                                type='button'
+                                className='profile__logout'
+                                onClick={handleLogout}
+                                disabled={isLoggingOut}
+                            >
+                                {isLoggingOut ? 'Вихід...' : 'Вийти'}
+                            </button>
 
-                            <div className='profile__key'>
-                                <div className='profile__input-container'>
-                                    <VscKey 
-                                        className='profile__input-icon'
-                                    />
-                                    <input 
-                                        className='profile__input' 
-                                        placeholder='Ключ активації'
-                                    />
-                                </div>
-                                <button 
-                                    className='profile__activate'
-                                >
-                                    Активувати
-                                </button>
-                            </div>
-
-                            <div className='profile__materials'>
-                                <span className='profile__description'>
-                                    Для доступу до матеріалів зверніться до адміністратора за допомогою кнопки нижче
-                                </span>
-                                <button className='profile__access'>
-                                    <FaTelegramPlane 
-                                        className='profile__access-icon'
-                                    />
-                                    <span className='profile__access-text'>Запросити доступ</span>
-                                </button>
-                            </div>
-
-                            <div className='profile__bottom'>
-                                <button
-                                    type='button'
-                                    className='profile__logout'
-                                    onClick={handleLogout}
-                                    disabled={isLoggingOut}
-                                >
-                                    {isLoggingOut ? 'Вихід...' : 'Вийти'}
-                                </button>
-
-                                {logoutError && (
-                                    <p role='alert' className='profile__description'>
-                                        {logoutError}
-                                    </p>
-                                )}
-                            </div>
-
+                            {logoutError && (
+                                <p role='alert' className='profile__description'>
+                                    {logoutError}
+                                </p>
+                            )}
                         </div>
                     </div>
                 </div>

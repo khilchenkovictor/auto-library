@@ -12,7 +12,6 @@ const email = z
     .toLowerCase()
     .min(5, 'Enter your email address')
     .max(254, 'Email cannot exceed 254 characters')
-    .email('Invalid email address')
 
 const password = z
     .string()

@@ -8,7 +8,7 @@ function Hero() {
             <div className='content hero__content'>
                 <div className='hero__bg'>
                     <div className='hero__search'>
-                        <CiSearch 
+                        <CiSearch
                             className='hero__input-icon'
                         />
                         <input 

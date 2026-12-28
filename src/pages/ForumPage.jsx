@@ -1,11 +1,16 @@
-import { useEffect, useState } from 'react';
-import { forumApi } from '../api/forum.js';
-import TopicList from "../components/TopicList";
+import TopicList from '../components/TopicList';
+import AddButton from '../components/AddButton';
+import PageFrame from '../components/PageFrame';
 
 function ForumPage() {
 
     return (
-        <TopicList />
+        <PageFrame
+            title="Форум"
+            action={<AddButton label="Створити тему" />}
+        >
+            <TopicList />
+        </PageFrame>
     );
 };
 

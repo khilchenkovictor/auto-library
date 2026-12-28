@@ -1,4 +1,5 @@
 import Section from '../Section'
+import sections from '@server/database/section.json';
 import './section-list.scss';
 
 function SectionList() {
@@ -7,14 +8,9 @@ function SectionList() {
         <div className='container main'>
             <div className='content main__content'>
                 <div className='content main__list'>
-                    <Section />
-                    <Section />
-                    <Section />
-                    <Section />
-                    <Section />
-                    <Section />
-                    <Section />
-                    <Section />
+                    {sections.map((section) => (
+                        <Section key={section.id} section={section} />
+                    ))}
                 </div>
             </div>
         </div>
