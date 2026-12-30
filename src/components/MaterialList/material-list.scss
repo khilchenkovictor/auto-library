@@ -1,4 +1,16 @@
+@use '@/styles/variables' as *;
+
 .material-list {
     display: flex;
     flex-direction: column;
+
+    &__status {
+            margin-top: 15px;
+            font-size: 14px;
+            color: var(--text-secondary);
+    
+            &--error {
+                color: $red;
+            }
+        }
 }

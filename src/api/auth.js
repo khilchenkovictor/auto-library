@@ -43,7 +43,7 @@ function refreshSession() {
     return refreshPromise;
 }
 
-async function request(url, config = {}, isRetry = false) {
+export async function request(url, config = {}, isRetry = false) {
     try {
         const response = await api.request({
             ...config,

@@ -10,8 +10,6 @@ import ForumPage from './pages/ForumPage';
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import ProfilePage from './pages/ProfilePage';
-import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import MaterialPage from './pages/MaterialPage';
 
 function App() {
@@ -30,11 +28,6 @@ function App() {
           </Routes>
         </main>
         <Footer />
-        <ToastContainer 
-          position='bottom-left' 
-          autoClose={4000} 
-          theme='colored' 
-        />
       </BrowserRouter>
   )
 }

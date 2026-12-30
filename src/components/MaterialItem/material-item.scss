@@ -53,5 +53,25 @@
         &--delete {
             color: $red;
         }
+
+        &__error {
+            margin-top: 8px;
+            color: $red;
+            font-size: 13px;
+        }
+
+        &--confirm {
+            color: $red;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
     }
 }

@@ -12,7 +12,7 @@ const icons = {
 };
 import { Link } from 'react-router';
 
-function Section({section}) {
+function Section({ section, count }) {
 
     const Icon = icons[section.icon] ?? FaCircleInfo;
 
@@ -33,7 +33,7 @@ function Section({section}) {
                 </span>
             </div>
             <div className='section__counter'>
-                245 тем
+                Матеріалів: {count}
             </div>
             <div className='section__arrow'>
                 <div className='section__arrow-icon'></div>

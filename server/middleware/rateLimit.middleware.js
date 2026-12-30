@@ -15,3 +15,11 @@ export const forumLimiter = rateLimit({
     legacyHeaders: false,
     message: { message: 'Too many posts. Please try again later.' },
 });
+
+export const uploadLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { message: 'Too many uploads. Please try again later.' },
+})

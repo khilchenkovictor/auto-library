@@ -1,7 +1,7 @@
 import { CiSearch } from "react-icons/ci";
 import './hero.scss';
 
-function Hero() {
+function Hero({ query, onQueryChange }) {
 
     return(
         <div className='container hero'>
@@ -15,6 +15,8 @@ function Hero() {
                             className='hero__input' 
                             id='search'
                             placeholder="Пошук за розділами..."
+                            value={query}
+                            onChange={(event) => onQueryChange(event.target.value)}
                         />
                     </div>
                 </div>

@@ -6,6 +6,7 @@ import { config } from './config.js';
 import authRoutes from './routes/auth.routes.js';
 import forumRoutes from './routes/forum.routes.js';
 import { errorHandler } from './middleware/error.middleware.js';
+import materialRoutes from './routes/material.routes.js';
 
 const app = express();
 
@@ -22,6 +23,7 @@ app.use(cookieParser());
 
 app.use('/api/auth', authRoutes);
 app.use('/api/forum', forumRoutes);
+app.use('/api/materials', materialRoutes);
 
 app.use((req, res) => res.status(404).json({ 
     message: 'Not found'

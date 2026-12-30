@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import path from 'node:path';
 
 const required = ['DATABASE_URL', 'JWT_ACCESS_SECRET', 'CLIENT_URL'];
 for (const key of required) {
@@ -13,4 +14,6 @@ export const config = {
     accessTtlMs: 15 * 60 * 1000,
     refreshTtlMs: 30 * 24 * 60 * 60 * 1000,
     bcryptRounds: 12,
+    uploadDir: path.resolve(process.env.UPLOAD_DIR || 'uploads'),
+    maxFileSize: 100 * 1024 * 1024,
 };
