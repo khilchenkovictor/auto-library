@@ -6,7 +6,7 @@ export const materialsApi = {
             params: { sectionId },
         }),
 
-    upload: ({ title, sectionId, file }) => {
+    upload: ({ sectionId, file }) => {
         const formData = new FormData();
         formData.append('sectionId', sectionId);
         formData.append('file', file);

@@ -28,10 +28,6 @@ const username = z
     .max(20, 'Maximum 20 characters')
     .regex(/^[a-zA-Z0-9_]+$/, 'Use only Latin letters, digits and _')
 
-const confirm = z
-    .string()
-    .min(1, 'Confirm your password')
-
 export const loginSchema = z
     .object({
         email,

@@ -2,10 +2,8 @@ import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 import { logoutUser, updateProfile, updateAvatar } from '@/store/authSlice';
-import { VscKey } from "react-icons/vsc";
 import { FiCamera } from "react-icons/fi";
 import { LuPencil, LuCheck, LuX } from "react-icons/lu";
-import { FaTelegramPlane } from "react-icons/fa";
 import './user-profile.scss';
 
 function UserProfile({ user }) {

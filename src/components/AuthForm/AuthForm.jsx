@@ -169,6 +169,7 @@ function AuthForm() {
                             className='auth__submit' 
                             id='submit' 
                             type='submit'
+                            disabled={isSubmitting}
                         >
                             {isRegister ? 'Зареєструватися' : 'Увійти'}
                         </button>
