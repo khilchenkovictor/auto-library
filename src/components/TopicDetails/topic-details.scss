@@ -1,0 +1,23 @@
+@use '@/styles/variables' as *;
+
+.topic-details {
+    display: flex;
+    flex-direction: column;
+
+    &__subtitle {
+        margin-top: 24px;
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--text);
+    }
+
+    &__status {
+        margin-top: 15px;
+        font-size: 14px;
+        color: var(--text-secondary);
+
+        &--error {
+            color: $red;
+        }
+    }
+}

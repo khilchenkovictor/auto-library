@@ -1,0 +1,18 @@
+@use '@/styles/variables' as *;
+
+.topic-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 15px;
+
+    &__status {
+        margin-top: 15px;
+        font-size: 14px;
+        color: var(--text-secondary);
+
+        &--error {
+            color: $red;
+        }
+    }
+}

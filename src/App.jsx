@@ -11,6 +11,8 @@ import Footer from "./components/Footer";
 import Header from "./components/Header";
 import ProfilePage from './pages/ProfilePage';
 import MaterialPage from './pages/MaterialPage';
+import CreateTopicPage from './pages/CreateTopicPage';
+import TopicPage from './pages/TopicPage';
 
 function App() {
 
@@ -22,9 +24,11 @@ function App() {
             <Route path='/' element={<HomePage />} />
             <Route path='/auth' element={<AuthPage />} />
             <Route path='/forum' element={<ForumPage />} />
+            <Route path='/forum/new' element={<CreateTopicPage />} />
+            <Route path='/forum/:topicId' element={<TopicPage />} />
             <Route path='/profile' element={<ProfilePage />} />
             <Route path='*' element={<NotFoundPage />} />
-          <Route path="/sections/:sectionId" element={<MaterialPage />} />
+            <Route path="/sections/:sectionId" element={<MaterialPage />} />
           </Routes>
         </main>
         <Footer />

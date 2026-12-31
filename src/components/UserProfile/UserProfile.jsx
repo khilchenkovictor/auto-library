@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
-import { logoutUser, updateProfile } from '@/store/authSlice';
+import { logoutUser, updateProfile, updateAvatar } from '@/store/authSlice';
 import { VscKey } from "react-icons/vsc";
 import { FiCamera } from "react-icons/fi";
 import { LuPencil, LuCheck, LuX } from "react-icons/lu";
@@ -19,6 +19,9 @@ function UserProfile({ user }) {
     const [name, setName] = useState(user.name);
     const [username, setUsername] = useState(user.username);
     const [editError, setEditError] = useState('');
+    const avatarInputRef = useRef(null);
+    const [isAvatarUploading, setIsAvatarUploading] = useState(false);
+    const [avatarError, setAvatarError] = useState('');
 
     async function handleLogout() {
         setLogoutError('');
@@ -68,6 +71,29 @@ function UserProfile({ user }) {
             }
         } finally {
             setIsSaving(false);
+        }
+    }
+
+    async function handleAvatarChange(event) {
+        const file = event.target.files?.[0];
+        event.target.value = '';
+
+        if (!file) return;
+
+        if (file.size > 5 * 1024 * 1024) {
+            setAvatarError('Розмір фото не може перевищувати 5 МБ');
+            return;
+        }
+
+        setAvatarError('');
+        setIsAvatarUploading(true);
+
+        try {
+            await dispatch(updateAvatar(file)).unwrap();
+        } catch (error) {
+            setAvatarError(error.message || 'Не вдалося завантажити фото');
+        } finally {
+            setIsAvatarUploading(false);
         }
     }
 
@@ -121,13 +147,40 @@ function UserProfile({ user }) {
                         </div>
 
                         <div className='profile__header'>
-                            <button className='profile__photo'>
-                                    <FiCamera 
-                                        className='profile__img'
+                            <button
+                                type='button'
+                                className='profile__photo'
+                                onClick={() => avatarInputRef.current?.click()}
+                                disabled={isAvatarUploading}
+                                aria-label='Змінити фото профілю'
+                                title='Змінити фото профілю'
+                            >
+                                {user.avatar ? (
+                                    <img
+                                        className='profile__avatar'
+                                        src={`/api/avatars/${user.avatar}`}
+                                        alt='Фото профілю'
                                     />
+                                ) : (
+                                    <FiCamera className='profile__img' />
+                                )}
                             </button>
+
+                            <input
+                                ref={avatarInputRef}
+                                type='file'
+                                accept='.jpg,.jpeg,.png,image/jpeg,image/png'
+                                hidden
+                                onChange={handleAvatarChange}
+                            />
                             <h2 className='profile__title'>Особистий кабінет</h2>
                         </div>
+
+                        {avatarError && (
+                            <p role='alert' className='profile__edit-error'>
+                                {avatarError}
+                            </p>
+                        )}
 
                         {isEditing ? (
                             <form 

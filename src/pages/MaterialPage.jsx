@@ -6,8 +6,8 @@ import NotFoundPage from './NotFoundPage';
 import AddButton from '../components/AddButton';
 import MaterialList from '../components/MaterialList';
 import PageFrame from '../components/PageFrame';
-import { materialsApi } from '../api/materials';
-import { saveFile } from '../utils/saveFile';
+import { materialsApi } from '@api/materials';
+import { saveFile } from '@utils/saveFile';
 
 function MaterialPage() {
     const { sectionId } = useParams();
@@ -119,16 +119,11 @@ function MaterialPage() {
                 />
             )}
 
-            {actionError && (
-                <p role="alert" className="material-page__error">
-                    {actionError}
-                </p>
-            )}
-
             <MaterialList
                 materials={result.materials}
                 isLoading={isLoading}
                 error={result.error}
+                actionError={actionError}
                 onDownload={handleDownload}
                 onDelete={handleDelete}
             />

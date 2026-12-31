@@ -14,6 +14,8 @@ export const ALLOWED_FILE_TYPES = {
     '.rar': 'application/vnd.rar',
 };
 
+const AVATAR_TYPES = ['.jpg', '.jpeg', '.png'];
+
 class UploadError extends Error {
     status = 400;
 }
@@ -63,6 +65,18 @@ const upload = multer({
     },
 });
 
+const forumUpload = multer({
+    storage,
+    fileFilter,
+    defParamCharset: 'utf8',
+    limits: {
+        file: 20 * 1024 * 1024,
+        files: 5,
+        fields: 5,
+        fieldSize: 10 * 1024,
+    },
+});
+
 export function uploadMaterialFile(req, res, next) {
     upload.single('file')(req, res, (error) => {
         if (!error) return next();
@@ -77,5 +91,60 @@ export function uploadMaterialFile(req, res, next) {
 
         next(error);
     });
+}
+
+const avatarUpload = multer({
+    storage: multer.diskStorage({
+        destination: path.join(config.uploadDir, 'avatars'),
+        filename: (req, file, cb) => {
+            const extension = path.extname(file.originalname).toLowerCase();
+            cb(null, `${req.user.id}_avatar_${Date.now()}${extension}`)
+        },
+    }),
+    fileFilter: (req, file, cb) => {
+        const extension = path.extname(file.originalname).toLowerCase();
+
+        if (!AVATAR_TYPES.includes(extension)) {
+            return cb(new UploadError('Only JPG and PNG images are allowed'));
+        }
+
+        cb(null, true);
+    },
+    limits: {
+        fileSize: 5* 1024 * 1024,
+        files: 1,
+    },
+});
+
+export function uploadAvatarFile(req, res, next) {
+    avatarUpload.single('avatar')(req, res, (error) => {
+        if (!error) return next();
+
+        if (error.code === 'LIMIT_FILE_SIZE') {
+            return res.status(413).json({ message: 'Image is too large. Maximum size is 5 MB' });
+        }
+
+        if (error instanceof multer.MulterError || error instanceof UploadError) {
+            return res.status(400).json({ message: error.message });
+        }
+
+        next(error);
+    });
+}
+
+export function uploadForumFiles(req, res, next) {
+    forumUpload.array('files', 5)(req, res, (error) => {
+        if (!error) return next();
+
+        if (error.code === 'LIMIT_FILE_SIZE') {
+            return res.status(413).json({ message: 'File is too large. Maximum size is 20 MB' });
+        }
+
+        if (error instanceof multer.MulterError || error instanceof UploadError) {
+            return res.status(400).json({ message: error.message });
+        }
+
+        next(error);
+    })
 }
 

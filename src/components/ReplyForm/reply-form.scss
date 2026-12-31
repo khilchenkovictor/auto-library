@@ -1,0 +1,75 @@
+@use '@/styles/variables' as *;
+
+.reply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+
+    &__textarea {
+        outline: none;
+        min-height: 120px;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background-color: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.5;
+        resize: vertical;
+
+        &:focus {
+            border: 1px solid var(--text-secondary);
+        }
+
+        &::placeholder {
+            color: var(--text-secondary);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    }
+
+    &__error {
+        color: $red;
+        font-size: 13px;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    &__button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        background-color: var(--accent);
+        color: var(--inversion-text);
+        font-size: 14px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    }
+
+    &__status {
+        margin-top: 24px;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+}

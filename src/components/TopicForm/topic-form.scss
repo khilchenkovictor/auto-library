@@ -1,0 +1,105 @@
+@use '@/styles/variables' as *;
+
+.topic-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 15px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+
+    &__input {
+        outline: none;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background-color: var(--surface);
+        color: var(--text);
+        font-family: inherit;
+        font-size: 14px;
+
+        &:focus {
+            border: 1px solid var(--text-secondary);
+        }
+
+        &::placeholder {
+            color: var(--text-secondary);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+    }
+
+    &__textarea {
+        min-height: 160px;
+        line-height: 1.5;
+        resize: vertical;
+    }
+
+    &__file-input {
+        color: var(--text-secondary);
+        font-size: 14px;
+
+        &::file-selector-button {
+            margin-right: 12px;
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            background-color: var(--bg);
+            color: var(--text);
+            cursor: pointer;
+        }
+    }
+
+    &__files {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    &__file {
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+
+    &__error {
+        color: $red;
+        font-size: 13px;
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    &__button {
+        padding: 8px 16px;
+        border: none;
+        border-radius: 6px;
+        background-color: var(--accent);
+        color: var(--inversion-text);
+        font-size: 14px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.85;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        &--secondary {
+            border: 1px solid var(--border);
+            background-color: var(--bg);
+            color: var(--text);
+        }
+    }
+}

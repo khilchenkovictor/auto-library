@@ -1,3 +1,7 @@
+import path from 'node:path';
+import { config } from '../config.js';
+import { ALLOWED_FILE_TYPES } from '../middleware/upload.middleware.js';
+import { removeUploadedFile } from '../utils/files.js';
 import { prisma } from '../database/db.js';
 import { z } from 'zod';
 import {
@@ -42,6 +46,12 @@ export async function getTopic(req, res, next) {
                 title: true,
                 body: true,
                 createdAt: true,
+                attachments: {
+                    select: {
+                        id: true,
+                        fileName: true,
+                    },
+                },
                 author: {
                     select: {
                         id: true,
@@ -77,10 +87,13 @@ export async function getTopic(req, res, next) {
 }
 
 export async function createTopic(req, res, next) {
+    const files = req.files ?? [];
+
     try {
         const parsed = createTopicSchema.safeParse(req.body);
 
         if (!parsed.success) {
+            await removeFiles(files);
             return res.status(400).json({
                 message: 'Invalid data',
                 errors: z.flattenError(parsed.error).fieldErrors,
@@ -92,24 +105,22 @@ export async function createTopic(req, res, next) {
                 title: parsed.data.title,
                 body: parsed.data.body,
                 authorId: req.user.id,
-            },
-            select: {
-                id: true,
-                title: true,
-                body: true,
-                createdAt: true,
-                author: {
-                    select: {
-                        id: true,
-                        username: true,
-                    },
+                attachments: {
+                    create: files.map((file) => ({
+                        fileName: file.originalname,
+                        storedName: file.filename,
+                        mimeType: ALLOWED_FILE_TYPES[path.extname(file.filename)],
+                        size: file.size,
+                    })),
                 },
             },
+            select: { id: true },
         });
 
         res.status(201).json({ topic });
 
     } catch (error) {
+        await removeFiles(files);
         next(error);
     }
 }
@@ -157,4 +168,34 @@ export async function createReply(req, res, next) {
     } catch (error) {
         next(error);
     }
+}
+
+export async function downloadAttachment(req, res, next) {
+    try {
+        const attachment = await prisma.forumAttachment.findUnique({
+            where: { id: req.params.attachmentId },
+            select: { fileName: true, storedName: true },
+        });
+
+        if (!attachment) {
+            return res.status(404).json({ message: 'Attachment not found' });
+        }
+
+        res.download(attachment.storedName, attachment.fileName, { root: config.uploadDir }, (error) => {
+            if (!error || res.headersSent) return;
+
+            if (error.status === 404) {
+                return res.status(404).json({ message: 'File not found' });
+            }
+
+            next(error);
+        });
+
+    } catch (error) {
+        next(error);
+    }
+}
+
+async function removeFiles(files) {
+    await Promise.all(files.map((file) => removeUploadedFile(file.filename)));
 }

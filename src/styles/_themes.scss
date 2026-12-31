@@ -6,8 +6,7 @@
     --text: #{$black};
     --text-secondary: #{$secondary-text-light-theme};
     --accent: #{$blue};
-    --border: #{$blue};
-    --iversion: #{$orange};
+    --inversion: #{$orange};
     --inversion-text: #{$white};
     --border: #{$light-border};
 }
@@ -18,8 +17,7 @@
     --text: #{$white};
     --text-secondary: #{$secondary-text-dark-theme};
     --accent: #{$orange};
-    --border: #{$orange};
-    --iversion: #{$blue};
+    --inversion: #{$blue};
     --inversion-text: #{$black};
     --border: #{$dark-border};
 }

@@ -58,6 +58,11 @@ function MaterialItem({ material, onDownload, onDelete }) {
                 <p className="material-item__file">
                     {material.fileName}
                 </p>
+                {deleteError && (
+                    <p role="alert" className="material-item__error">
+                        {deleteError}
+                    </p>
+                )}
             </div>
 
             {user && (

@@ -53,17 +53,69 @@
         }
     }
 
+    &__controls {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        min-width: 0;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            flex: none;
+            margin-left: auto;
+        }
+    }
+
+    &__menu-toggle {
+        display: none;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            @include flex-center;
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background-color: var(--surface);
+            color: var(--text);
+            font-size: 22px;
+            cursor: pointer;
+        }
+    }
 
     &__menu {
-        margin: {
-            right: auto;
-            left: 20px;
+        display: flex;
+        flex: 1;
+        align-items: center;
+        margin-left: 20px;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 12px;
+            width: 280px;
+            max-width: calc(100vw - 24px);
+            padding: 8px;
+            margin: 0;
+            border: 1px solid var(--border);
+            border-radius: 0 0 8px 8px;
+            background-color: var(--surface);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            flex-direction: column;
+            align-items: stretch;
+
+            &--open {
+                display: flex;
+            }
         }
 
         &-list {
             display: flex;
             gap: 20px;
 
+            @media (max-width: map-get($breakpoints, mobile)) {
+                flex-direction: column;
+                gap: 0;
+            }
         }
         
         &-item {
@@ -73,8 +125,18 @@
         }
         
         &-link {
+            display: block;
             text-decoration: none;
             color: var(--text-secondary);
+
+            @media (max-width: map-get($breakpoints, mobile)) {
+                padding: 10px;
+                border-radius: 6px;
+
+                &:hover {
+                    background-color: var(--bg);
+                }
+            }
 
             &.active {
                 color: var(--text);
@@ -87,6 +149,14 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        margin-left: auto;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            width: 100%;
+            padding: 8px 10px 4px;
+            margin: 0;
+            border-top: 1px solid var(--border);
+        }
     }
 
     &__themes {
@@ -100,7 +170,7 @@
         color: var(--text);
 
         &:hover {
-            background-color: var(--iversion);
+            background-color: var(--inversion);
         }
     }
 
@@ -117,5 +187,21 @@
         font: inherit;
         color: var(--inversion-text);
         text-decoration: none;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            flex: 1;
+            min-width: 0;
+            justify-content: center;
+        }
+    }
+
+    &__auth-icon {
+        flex-shrink: 0;
+    }
+
+    &__auth-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 }

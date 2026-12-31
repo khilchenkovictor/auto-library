@@ -19,6 +19,7 @@ model User {
   email         String         @unique @db.VarChar(254)
   passwordHash  String         @db.Char(60)
   role          Role           @default(user)
+  avatar        String?        @db.VarChar(255)
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
   refreshTokens RefreshToken[]
@@ -54,6 +55,7 @@ model ForumTopic {
 
   @@index([createdAt])
   @@index([authorId])
+  attachments ForumAttachment[]
 }
 
 model ForumReply {
@@ -92,4 +94,17 @@ model Material {
 
   @@index([sectionId, createdAt])
   @@index([authorId])
+}
+
+model ForumAttachment {
+  id         String     @id @default(uuid(7))
+  fileName   String     @db.VarChar(255)
+  storedName String     @unique @db.VarChar(255)
+  mimeType   String     @db.VarChar(100)
+  size       Int
+  topicId    String
+  topic      ForumTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  createdAt  DateTime   @default(now())
+ 
+  @@index([topicId])
 }

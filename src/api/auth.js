@@ -96,4 +96,14 @@ export const authApi = {
             method: 'PATCH',
             data: body,
         }),
+    uploadAvatar: (file) => {
+        const formData = new FormData();
+        formData.append('avatar', file);
+
+        return request('/auth/avatar', {
+            method: 'PATCH',
+            data: formData,
+            headers: { 'Content-Type': 'multipart/form-data' },
+        });
+    },
 };

@@ -8,6 +8,10 @@
     &__content {
         @include flex-center;
         min-height: inherit;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            padding: 12px;
+        }
     }
 
     &__form {
@@ -23,6 +27,11 @@
         width: auto;
         background-color: var(--surface);
         border: 1px solid var(--border);
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            width: 100%;
+            max-width: 360px;
+        }
     }
 
     &__switch {
@@ -31,6 +40,10 @@
         padding: 4px;
         background-color: var(--bg);
         border-radius: 8px;
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            width: 100%;
+        }
     }
 
     &__enter {
@@ -42,13 +55,17 @@
         color: var(--text);
         background-color: var(--bg);
 
+        @media (max-width: map-get($breakpoints, mobile)) {
+            width: 50%;
+        }
+
         &.active {
             color: var(--inversion-text);
             background-color: var(--accent);
         }
     }
 
-    &__registr {
+    &__register {
         border: none;
         width: 151px;
         padding: 8px 16px;
@@ -56,6 +73,10 @@
         cursor: pointer;
         color: var(--text);
         background-color: var(--bg);
+
+        @media (max-width: map-get($breakpoints, mobile)) {
+            width: 50%;
+        }
 
         &.active {
             color: var(--inversion-text);
@@ -155,14 +176,14 @@
             &:before {
                 content: '';
                 flex: 1;
-                border-bottom: 1px solid #e2e8f0;
+                border-bottom: 1px solid var(--border);
                 margin-right: 10px;
             }
 
             &:after {
                 content: '';
                 flex: 1;
-                border-bottom: 1px solid #e2e8f0;
+                border-bottom: 1px solid var(--border);
                 margin-left: 10px;
             }
         }

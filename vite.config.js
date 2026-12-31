@@ -8,14 +8,17 @@ export default defineConfig({
 
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
-      '@assets': path.resolve(__dirname, './src/assets'),
-      '@components': path.resolve(__dirname, './src/components'),
-      '@data': path.resolve(__dirname, './src/data'),
-      '@styles': path.resolve(__dirname, './src/styles'),
-      '@context': path.resolve(__dirname, './src/context'),
-      '@store': path.resolve(__dirname, './src/store'),
-      '@server': path.resolve(__dirname, './server'),
+      '@': path.resolve(import.meta.dirname, './src'),
+      '@assets': path.resolve(import.meta.dirname, './src/assets'),
+      '@components': path.resolve(import.meta.dirname, './src/components'),
+      '@data': path.resolve(import.meta.dirname, './src/data'),
+      '@styles': path.resolve(import.meta.dirname, './src/styles'),
+      '@context': path.resolve(import.meta.dirname, './src/context'),
+      '@store': path.resolve(import.meta.dirname, './src/store'),
+      '@api': path.resolve(import.meta.dirname, './src/api'),
+      '@utils': path.resolve(import.meta.dirname, './src/utils'),
+      '@pages': path.resolve(import.meta.dirname, './src/pages'),
+      '@server': path.resolve(import.meta.dirname, './server'),
     },
   },
 

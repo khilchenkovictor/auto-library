@@ -1,5 +1,5 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { authApi } from '../api/auth.js';
+import { authApi } from '@api/auth.js';
 
 export const fetchProfile = createAsyncThunk(
     'auth/fetchProfile',
@@ -50,6 +50,18 @@ export const updateProfile = createAsyncThunk(
                 message: error.message,
                 fields: error.fields,
             });
+        }
+    }
+);
+
+export const updateAvatar = createAsyncThunk(
+    'auth/updateAvatar',
+    async (file, { rejectWithValue }) => {
+        try {
+            const data = await authApi.uploadAvatar(file);
+            return data.user;
+        } catch (error) {
+            return rejectWithValue({ message: error.message });
         }
     }
 );
@@ -127,7 +139,10 @@ const authSlice = createSlice({
             })
             .addCase(updateProfile.fulfilled, (state, action) => {
                 state.user = action.payload;
-            });
+            })
+            .addCase(updateAvatar.fulfilled, (state, action) => {
+                state.user = action.payload;
+            })
     },
 });
 

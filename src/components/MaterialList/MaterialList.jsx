@@ -1,7 +1,7 @@
 import './material-list.scss';
 import MaterialItem from '../MaterialItem';
 
-function MaterialList({ materials, isLoading, error, onDownload, onDelete }) {
+function MaterialList({ materials, isLoading, error, actionError, onDownload, onDelete }) {
     
     if (isLoading) {
         return <p className="material-list__status">
@@ -19,21 +19,30 @@ function MaterialList({ materials, isLoading, error, onDownload, onDelete }) {
             </p>
         );
     }
-
-    if (!materials.length) {
-        return <p className="material-list__status">У цьому розділі ще немає матеріалів</p>;
-    }
     
     return (
         <div className="material-list">
-            {materials.map((material) => (
-                <MaterialItem
-                    key={material.id}
-                    material={material}
-                    onDownload={onDownload}
-                    onDelete={onDelete}
-                />
-            ))}
+            {actionError && (
+                <p
+                    role='alert'
+                    className='material-list__status material-list__status--error'
+                >
+                    {actionError}
+                </p>
+            )}
+
+            {materials.length ? (
+                materials.map((material) => (
+                    <MaterialItem
+                        key={material.id}
+                        material={material}
+                        onDownload={onDownload}
+                        onDelete={onDelete}
+                    />
+                ))
+            ) : (
+                <p className="material-list__status">У цьому розділі ще немає матеріалів</p>
+            )}
         </div>
     );
 }

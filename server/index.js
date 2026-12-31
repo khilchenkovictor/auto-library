@@ -1,3 +1,4 @@
+import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
 import cors from 'cors';
@@ -20,6 +21,8 @@ app.use(cors({
 }));
 app.use(express.json({ limit: '10kb' }));
 app.use(cookieParser());
+
+app.use('/api/avatars', express.static(path.join(config.uploadDir, 'avatars')));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/forum', forumRoutes);

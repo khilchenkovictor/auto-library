@@ -1,0 +1,26 @@
+@use '@/styles/mixins' as *;
+
+.topic {
+    @include link-reset;
+    @include flex-column;
+    gap: 6px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover {
+        border: 1px solid var(--accent);
+    }
+
+    &__title {
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    &__meta {
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+}

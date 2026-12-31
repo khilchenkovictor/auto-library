@@ -1,0 +1,43 @@
+@use '@/styles/mixins' as *;
+
+.forum-post {
+    margin-top: 15px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+
+    &__meta {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+
+    &__body {
+        color: var(--text);
+        line-height: 1.5;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+    }
+
+    &__files {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    &__file {
+        @include link-reset;
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 6px;
+        background-color: var(--bg);
+        color: var(--accent);
+        font-size: 14px;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

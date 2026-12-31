@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { prisma } from '../database/db.js';
 import { config } from '../config.js';
 import { z } from 'zod';
@@ -20,10 +21,11 @@ import {
     loginSchema,
     updateProfileSchema
 } from '../validation/auth.schema.js';
+import { removeUploadedFile } from '../utils/files.js';
 
 function publicUser(user) {
-    const { id, name, username, email, role, createdAt } = user;
-    return { id, name, username, email, role, createdAt };
+    const { id, name, username, email, role, avatar, createdAt } = user;
+    return { id, name, username, email, role, avatar, createdAt };
 }
 
 async function startSession(req, res, user) {
@@ -208,6 +210,40 @@ export async function updateProfile(req, res, next) {
             return res.status(401).json({ message: 'Unauthorized' });
         }
 
+        next(error);
+    }
+}
+
+export async function uploadAvatar(req, res, next) {
+    if (!req.file) {
+        return res.status(400).json({ message: 'Image is required'});
+    }
+
+    const newAvatar = req.file.filename;
+
+    try {
+        const oldUser = await prisma.user.findUnique({
+            where: { id: req.user.id },
+            select: { avatar: true },
+        });
+
+        if (!oldUser) {
+            await removeUploadedFile(path.join('avatars', newAvatar));
+            return res.status(401).json({ message: 'Unauthorized' });
+        }
+
+        const user = await prisma.user.update({
+            where: { id: req.user.id },
+            data: { avatar: newAvatar },
+        });
+
+        if (oldUser.avatar) {
+            await removeUploadedFile(path.join('avatars', oldUser.avatar));
+        }
+
+        res.json({ user: publicUser(user) });
+    } catch (error) {
+        await removeUploadedFile(path.join('avatars', newAvatar));
         next(error);
     }
 }

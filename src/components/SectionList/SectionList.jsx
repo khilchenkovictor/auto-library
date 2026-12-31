@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import Section from '../Section';
 import sections from '@server/database/section.json';
 import './section-list.scss';
-import { materialsApi } from '../../api/materials';
+import { materialsApi } from '@api/materials';
 
 function SectionList({ query }) {
 

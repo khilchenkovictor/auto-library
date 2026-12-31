@@ -63,7 +63,7 @@ function AuthForm() {
     }
 
     const enterButtonClass = clsx('auth__enter', { 'active': !isRegister });
-    const registerButtonClass = clsx('auth__registr', { 'active': isRegister });
+    const registerButtonClass = clsx('auth__register', { 'active': isRegister });
 
     return (
         <div className='container auth'>
@@ -86,7 +86,7 @@ function AuthForm() {
                         <button 
                             className={registerButtonClass}
                             type='button'
-                            id='registr'
+                            id='register'
                             onClick={() => toggleForm(true)}
                         >
                             Реєстрація
